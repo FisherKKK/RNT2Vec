@@ -1,0 +1,28 @@
+dataset: chengdu
+porto:
+  n: 41.1848
+  s: 41.1409
+  e: -8.5569
+  w: -8.6882
+chengdu:
+  n: 30.7311
+  s: 30.6544
+  e: 104.1280
+  w: 104.0387
+  ntrain: 2400000
+  nval: 10000
+ntrain: 700000
+nval: 10000
+embed_size: 128
+batch_size: 128
+hidden_size: 128
+drop_rate: 0.2
+max_len: 100
+min_len: 20
+data_dir: preprocess
+learning_rate: 1e-3
+weight_decay: 1e-6
+log_dir: log
+epochs: 40
+log_every_n_steps: 100
+temperature: 0.07

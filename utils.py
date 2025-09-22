@@ -1,0 +1,42 @@
+import math
+import shutil
+import torch
+import numpy as np
+
+
+def save_checkpoint(state, is_best, filename="checkpoint.pth.tar"):
+    torch.save(state, filename)
+    if is_best:
+        shutil.copyfile(filename, "model_best.pth.tar")
+
+
+def accuracy(output, target, topk=(1,)):
+    """Computes the accuracy over the k top predictions for the specified values of k"""
+    with torch.no_grad():
+        maxk = max(topk)
+        batch_size = target.size(0)
+
+        _, pred = output.topk(maxk, 1, True, True)
+        pred = pred.t()
+        correct = pred.eq(target.view(1, -1).expand_as(pred))
+
+        res = []
+        for k in topk:
+            correct_k = correct[:k].reshape(-1).float().sum(0, keepdim=True)
+            res.append(correct_k.mul_(100.0 / batch_size))
+        return res
+
+
+def next_batch_index(ds, bs, shuffle=True):
+    num_batches = math.ceil(ds / bs)
+
+    index = np.arange(ds)
+    if shuffle:
+        index = np.random.permutation(index)
+
+    for i in range(num_batches):
+        if i == num_batches - 1:
+            batch_index = index[bs * i :]
+        else:
+            batch_index = index[bs * i : bs * (i + 1)]
+        yield batch_index
